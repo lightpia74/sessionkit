@@ -840,7 +840,7 @@ function toast(msg,warn,actLabel,actFn){
 function askAttend(id){
   var s=find(id);if(!s)return;
   var f=flags(s),r=remainOf(s);
-  if(f.expired){toast(s.name+'님은 수강권이 만료되었습니다('+s.end+'). 수정에서 만료일을 늘리거나 홀딩 해제 후 처리하세요.',true);return;}
+  if(f.expired){toast(s.name+'님은 수강권이 만료되었습니다('+s.end+'). [수정]에서 만료일을 늘리거나 재등록한 뒤 출석 처리하세요.',true);return;}
   if(s.type==='count'&&r<=0){toast(s.name+'님은 잔여 회차가 없습니다. 재등록(수정에서 총 회차 추가) 후 출석 처리하세요.',true);return;}
   pending={id:s.id,type:'attend'};
   renderList();
